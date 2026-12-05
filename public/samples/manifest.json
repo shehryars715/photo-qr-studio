@@ -1,0 +1,66 @@
+[
+  {
+    "file": "claude-photographer-color.png",
+    "photo": "photographer",
+    "style": "color",
+    "author": "Benjamin Combs",
+    "source": "https://unsplash.com/photos/hiAdjnXZxl8",
+    "stressOk": false
+  },
+  {
+    "file": "claude-jellyfish-color.png",
+    "photo": "jellyfish",
+    "style": "color",
+    "author": "Marat Gilyadzinov",
+    "source": "https://unsplash.com/photos/wpTWYBll4_w",
+    "stressOk": false
+  },
+  {
+    "file": "claude-jellyfish-blend.png",
+    "photo": "jellyfish",
+    "style": "blend",
+    "author": "Marat Gilyadzinov",
+    "source": "https://unsplash.com/photos/wpTWYBll4_w",
+    "stressOk": true
+  },
+  {
+    "file": "claude-pug-color.png",
+    "photo": "pug",
+    "style": "color",
+    "author": "Matthew Wiebe",
+    "source": "https://unsplash.com/photos/2Ts5HnA67k8",
+    "stressOk": false
+  },
+  {
+    "file": "claude-puppy-color.png",
+    "photo": "puppy",
+    "style": "color",
+    "author": "André Spieker",
+    "source": "https://unsplash.com/photos/8wTPqxlnKM4",
+    "stressOk": false
+  },
+  {
+    "file": "claude-bear-color.png",
+    "photo": "bear",
+    "style": "color",
+    "author": "Thomas Lefebvre",
+    "source": "https://unsplash.com/photos/aRXPJnXQ9lU",
+    "stressOk": false
+  },
+  {
+    "file": "claude-bear-mono.png",
+    "photo": "bear",
+    "style": "mono",
+    "author": "Thomas Lefebvre",
+    "source": "https://unsplash.com/photos/aRXPJnXQ9lU",
+    "stressOk": false
+  },
+  {
+    "file": "claude-lioness-color.png",
+    "photo": "lioness",
+    "style": "color",
+    "author": "Samuel Scrimshaw",
+    "source": "https://unsplash.com/photos/sseiVD2XsOk",
+    "stressOk": false
+  }
+]
