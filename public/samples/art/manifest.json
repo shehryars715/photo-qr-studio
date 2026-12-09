@@ -1,0 +1,37 @@
+[
+  {
+    "file": "art-seedling.png",
+    "title": "Seedling at sunrise",
+    "stressOk": true
+  },
+  {
+    "file": "art-mountains.png",
+    "title": "Valley river",
+    "stressOk": true
+  },
+  {
+    "file": "art-books.png",
+    "title": "Reading nook",
+    "stressOk": true
+  },
+  {
+    "file": "art-constellation.png",
+    "title": "Constellation of ideas",
+    "stressOk": true
+  },
+  {
+    "file": "art-sailboat.png",
+    "title": "Afternoon sail",
+    "stressOk": true
+  },
+  {
+    "file": "art-balloon.png",
+    "title": "Hot-air balloon",
+    "stressOk": true
+  },
+  {
+    "file": "art-blooms.png",
+    "title": "Garden blooms",
+    "stressOk": true
+  }
+]

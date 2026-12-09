@@ -20,7 +20,7 @@ const DEFAULT: Design = {
 };
 
 const SAMPLE_PHOTOS = ['jellyfish', 'photographer', 'bear', 'lioness', 'puppy', 'pug'];
-type SampleCode = { file: string; photo: string; style: string; author: string; source: string };
+type SampleCode = { file: string; title: string; stressOk: boolean };
 
 const MODES: { id: Mode; label: string; hint: string }[] = [
   { id: 'halftone', label: 'Halftone', hint: 'The photo is redrawn as sub-module dots. The centre of every module keeps the data.' },
@@ -58,7 +58,7 @@ export function App() {
   // start with a sample photo so the first preview already shows the effect
   useEffect(() => {
     pickSample(SAMPLE_PHOTOS[0]);
-    fetch('/samples/manifest.json')
+    fetch('/samples/art/manifest.json')
       .then((r) => r.json())
       .then(setGallery)
       .catch(() => {});
@@ -356,17 +356,13 @@ export function App() {
       {gallery.length > 0 && (
         <section className="gallery">
           <h2>Sample codes</h2>
-          <p className="hint">Every sample links to claude.ai and decoded correctly with zxing before it was published.</p>
+          <p className="hint">Original illustrations with the code drawn as tinted dots. Every sample links to claude.ai and decoded correctly with zxing before it was published.</p>
           <div className="grid">
             {gallery.map((g) => (
               <figure key={g.file}>
-                <img src={`/samples/${g.file}`} alt={`QR code to claude.ai made from the ${g.photo} photo, ${g.style} style`} loading="lazy" />
+                <img src={`/samples/art/${g.file}`} alt={`Art QR code to claude.ai: ${g.title}`} loading="lazy" />
                 <figcaption>
-                  {g.photo} · {g.style}
-                  <br />
-                  <a href={g.source} target="_blank" rel="noreferrer">
-                    Photo: {g.author} / Unsplash
-                  </a>
+                  {g.title}
                 </figcaption>
               </figure>
             ))}
