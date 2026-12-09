@@ -14,13 +14,12 @@ const DEFAULT: Design = {
   ec: 'H',
   mode: 'halftone',
   style: { fg: { kind: 'solid', color: '#14110f' }, bg: '#ffffff', moduleShape: 'square', eyeShape: 'circle' },
-  halftone: { brightness: 0, dithering: true, colored: true },
+  halftone: { brightness: -0.5, dithering: true, colored: true },
   blend: { opacity: 1, enforceContrast: true },
   logo: { scale: 0.24, padding: 0.5, shape: 'circle' },
 };
 
-const SAMPLE_PHOTOS = ['jellyfish', 'photographer', 'bear', 'lioness', 'puppy', 'pug'];
-type SampleCode = { file: string; title: string; stressOk: boolean };
+type Sample = { name: string; file: string; source: string; title: string };
 
 const MODES: { id: Mode; label: string; hint: string }[] = [
   { id: 'halftone', label: 'Halftone', hint: 'The photo is redrawn as sub-module dots. The centre of every module keeps the data.' },
@@ -53,14 +52,16 @@ export function App() {
   const [exportPx, setExportPx] = useState(2048);
   const [check, setCheck] = useState<Check>({ state: 'idle' });
   const [dragging, setDragging] = useState(false);
-  const [gallery, setGallery] = useState<SampleCode[]>([]);
+  const [samples, setSamples] = useState<Sample[]>([]);
 
   // start with a sample photo so the first preview already shows the effect
   useEffect(() => {
-    pickSample(SAMPLE_PHOTOS[0]);
     fetch('/samples/art/manifest.json')
       .then((r) => r.json())
-      .then(setGallery)
+      .then((list: Sample[]) => {
+        setSamples(list);
+        if (list[0]) pickSample(list[0]);
+      })
       .catch(() => {});
   }, []);
   const previewRef = useRef<HTMLCanvasElement>(null);
@@ -111,10 +112,10 @@ export function App() {
   const set = <K extends keyof Design>(k: K, v: Design[K]) => setDesign((s) => ({ ...s, [k]: v }));
   const setStyle = (p: Partial<Design['style']>) => setDesign((s) => ({ ...s, style: { ...s.style, ...p } }));
 
-  async function pickSample(name: string) {
+  async function pickSample(s: Sample) {
     try {
-      const blob = await (await fetch(`/samples/photos/${name}.jpg`)).blob();
-      setPhoto(await loadPhoto(new File([blob], `${name}.jpg`, { type: 'image/jpeg' })));
+      const blob = await (await fetch(`/samples/art/${s.source}`)).blob();
+      setPhoto(await loadPhoto(new File([blob], s.source, { type: 'image/png' })));
     } catch {
       /* offline: the user can still upload */
     }
@@ -214,9 +215,9 @@ export function App() {
             </label>
             <div className="samples">
               <span>Or try</span>
-              {SAMPLE_PHOTOS.map((n) => (
-                <button key={n} className={photo?.name === `${n}.jpg` ? 'on' : ''} onClick={() => pickSample(n)} title={n}>
-                  <img src={`/samples/photos/${n}.jpg`} alt={n} loading="lazy" />
+              {samples.map((s) => (
+                <button key={s.name} className={photo?.name === s.source ? 'on' : ''} onClick={() => pickSample(s)} title={s.title}>
+                  <img src={`/samples/art/${s.file}`} alt={s.title} loading="lazy" />
                 </button>
               ))}
             </div>
@@ -352,23 +353,6 @@ export function App() {
           {check.state === 'done' && !ok && <p className="err small">This design did not decode. Test it with your phone before you print it.</p>}
         </aside>
       </main>
-
-      {gallery.length > 0 && (
-        <section className="gallery">
-          <h2>Sample codes</h2>
-          <p className="hint">Original illustrations with the code drawn as tinted dots. Every sample links to claude.ai and decoded correctly with zxing before it was published.</p>
-          <div className="grid">
-            {gallery.map((g) => (
-              <figure key={g.file}>
-                <img src={`/samples/art/${g.file}`} alt={`Art QR code to claude.ai: ${g.title}`} loading="lazy" />
-                <figcaption>
-                  {g.title}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
 
       <footer className="foot">
         Not AI. The photo is mapped onto the QR modules with deterministic image processing. Every preview is checked by an independent decoder.

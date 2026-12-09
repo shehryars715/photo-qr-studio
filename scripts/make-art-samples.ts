@@ -336,13 +336,15 @@ async function render(art: Art) {
 }
 
 mkdirSync(OUT, { recursive: true });
-const manifest: { file: string; title: string; stressOk: boolean }[] = [];
+const manifest: { name: string; file: string; source: string; title: string; stressOk: boolean }[] = [];
 for (const art of ARTS) {
   if (only ? !only.includes(art.name) : !APPROVED.has(art.name)) continue;
   const r = await render(art);
   console.log(`${art.name.padEnd(14)} v${r.version} full=${r.full ? 'OK ' : 'FAIL'} small=${r.small ? 'OK' : 'FAIL'}`);
   if (!r.full) continue;
   writeFileSync(`${OUT}/art-${art.name}.png`, r.png);
-  if (APPROVED.has(art.name)) manifest.push({ file: `art-${art.name}.png`, title: art.title, stressOk: r.small });
+  // the plain illustration (no code) is what the editor loads when the sample is picked
+  await sharp(Buffer.from(art.svg())).resize(800, 800).png({ compressionLevel: 9 }).toFile(`${OUT}/src-${art.name}.png`);
+  if (APPROVED.has(art.name)) manifest.push({ name: art.name, file: `art-${art.name}.png`, source: `src-${art.name}.png`, title: art.title, stressOk: r.small });
 }
 if (!only) writeFileSync(`${OUT}/manifest.json`, JSON.stringify(manifest, null, 2));
